@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw videos and extracted frames
+data/videos/
+data/frames/
+
+# Python virtual environment
+.venv/
+
+# Trained model weights
+*.pt
+*.pth
+
+# macOS files
+.DS_Store
