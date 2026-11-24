@@ -1,0 +1,64 @@
+# Next Steps
+
+**Question:** How many cyclists, runners and walkers pass along the path, in each direction?
+(`down` = towards the bridge, moving down in the image; `up` = away from the bridge, moving up in the image)
+
+**Done so far:** scene and question chosen, two day clips and the night (hard) clip filmed, and the classical baseline in `notebooks/01_classical_baseline.ipynb` (MOG2, contours, a centroid tracker, line counting and classification by speed).
+
+**Rules for everyone**
+- Videos stay **out of Git**. Each of us keeps them locally in `data/videos/`, which is listed in `.gitignore`. They are shared through the OneDrive link given in the README.
+- **Never** edit the original videos. Use a region of interest (ROI) in code instead of cropping the files.
+- The night clip (`IMG_7479.MOV`) is **not touched until the end**, and then it is run with no changes.
+- Keep notes on how we use AI (prompts, what it wrote, what we changed). The README needs a section on it.
+- At the defense, **each of us** must be able to explain every stage, every setting and every number. Read each other's notebooks.
+
+---
+
+## Part 1: Finish the baseline
+
+- [ ] **Record a longer day clip** (8–10 min) with the same framing (same balcony, same height, phone fixed), at a busier time. The current day footage is only about 2.6 min, with about 5 bikes, which is not enough to split into training and test frames.
+  - If the framing changes, re-check the ROI polygon and `LINE_Y` in notebook 01.
+- [ ] **Count by hand (ground truth).** Fill in `ground_truth/<clip>.csv` with one row per person crossing the red line:
+  ```
+  time_s,direction,class
+  12.4,down,walker
+  ```
+  `direction` is `up` or `down`. `class` is `cyclist`, `runner` or `walker`. Two people should count separately and then compare their counts.
+- [ ] **Re-run notebook 01** on all day clips. This gives the baseline error against the hand count, which is the Part 1 milestone.
+
+## Part 2: Annotated frames, split in time
+
+- [ ] **Decide the classes.** Proposal: train YOLO with 3 classes (`cyclist`, `runner`, `walker`). The pretrained COCO model only knows `person` and `bicycle`, so telling runners from walkers is what fine-tuning adds. A fallback is to classify by track speed, and we can compare the two.
+- [ ] **Extract frames** (new notebook `02_frames_and_annotation.ipynb`):
+  - ~150 **training** frames from the first minutes and ~50 **test** frames from the last minutes, with a gap between them. The split is in time, not random, because neighbouring frames look almost the same and a random split overrates the model.
+  - Take about 1 frame per second (not every frame), and keep frames that have people in them.
+- [ ] **Pre-label** the frames with pretrained YOLO11n, then upload them to CVAT (or Roboflow) and correct the boxes. **Count how many boxes we had to correct**, because the project statement asks for it.
+- [ ] **Export** the annotations in YOLO format into `annotations/` (this folder goes in Git).
+
+## Part 3: Fine-tuned detector and LLM baseline
+
+- [ ] **Pretrained baseline:** run YOLO11n (COCO) on the 50 test frames and report the mAP. Map `bicycle`+`person` to `cyclist` and `person` to the other classes. Note that it cannot separate runners from walkers.
+- [ ] **Fine-tune YOLO11n** on Colab (GPU) with our training frames (notebook `03_detector_finetune.ipynb`). Report mAP50 and mAP50-95, overall and per class, on the same test frames. Save the weights outside Git (`*.pt` is ignored) and share them by link.
+- [ ] **Multimodal LLM baseline** (notebook `04_llm_baseline.ipynb`): send frames from the same clip to an LLM (Gemini, GPT or Claude), ask our question, and record:
+  - its answer and its error against the hand count
+  - the cost (tokens or price)
+  - the time it takes
+  - how the frames were sampled (e.g. 1 frame per second, or a grid of frames)
+
+## Part 4: Tracking, final measure and hard clip
+
+- [ ] **Tracking** (notebook `05_tracking_and_count.ipynb`): use `model.track` with ByteTrack or BoT-SORT. Tune and **justify** the settings (`track_high_thresh`, `match_thresh`, `track_buffer`, ...). For example, people walking in pairs is the case that broke the baseline.
+- [ ] **Measure:** count each track when it crosses the line, with its direction. Give each track one class by majority vote over its frames.
+- [ ] **Tracking ground truth:** annotate 30–60 s as tracks in CVAT (interpolating between key frames), export in MOT format, and score with `motmetrics` (IDF1 and MOTA).
+  - With NumPy 2, add `np.asfarray = lambda a, dtype=float: np.asarray(a, dtype=dtype)` before importing `motmetrics`.
+- [ ] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
+- [ ] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
+- [ ] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `IMG_7479.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
+
+## Hand-in
+
+- [ ] Every notebook is run from top to bottom with its outputs saved.
+- [ ] `requirements.txt` is complete (add `ultralytics`, `motmetrics`, and the LLM client we use).
+- [ ] The README covers the question, the data, the pipeline, the results table, the error analysis, the limits and our use of AI.
+- [ ] The repo is private and shared with the teacher. The video link (and the weights link) is in the README.
+- [ ] Defense prep: a 5-min presentation, a live run that works on a laptop, faces blurred in anything we show, and everyone able to explain every part.

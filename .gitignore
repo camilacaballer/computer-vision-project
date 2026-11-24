@@ -236,8 +236,7 @@ data/frames/
 # macOS files
 .DS_Store
 
-# Raw phone videos (kept outside Git, shared by link)
-Videos/
+# Raw phone videos (kept outside Git, shared by link; folder data/videos/ is ignored above)
 *.MOV
 *.mov
 *.mp4

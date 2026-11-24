@@ -52,7 +52,18 @@ The dataset will consist of two videos recorded by the team:
 - Main clip: Standard recording conditions.
 - Hard clip: Challenging recording conditions.
 
-For privacy reasons, the original video footage is not included in this repository.
+For privacy reasons, the original video footage is **not included in this repository** and is never published. The videos are shared with the teacher through a private OneDrive link:
+
+- Video link: *(to be added)*
+
+To run the notebooks, download the videos and place them in `data/videos/`, without renaming them. This folder is listed in `.gitignore`, so Git ignores its contents:
+
+```
+data/videos/
+├── IMG_7472.MOV   main clip (day)
+├── IMG_7474.MOV   main clip (day)
+└── IMG_7479.MOV   hard clip (night)
+```
 
 ## AI Usage
 
