@@ -235,3 +235,13 @@ data/frames/
 
 # macOS files
 .DS_Store
+
+# Raw phone videos (kept outside Git, shared by link)
+Videos/
+*.MOV
+*.mov
+*.mp4
+
+# Local assistant context (not a deliverable)
+CLAUDE.md
+.claude/
