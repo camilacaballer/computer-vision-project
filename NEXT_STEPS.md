@@ -8,7 +8,7 @@
 **Rules for everyone**
 - Videos stay **out of Git**. Each of us keeps them locally in `data/videos/`, which is listed in `.gitignore`. They are shared through the OneDrive link given in the README.
 - **Never** edit the original videos. Use a region of interest (ROI) in code instead of cropping the files.
-- The night clip (`IMG_7479.MOV`) is **not touched until the end**, and then it is run with no changes.
+- The night clip (`NightVideo.MOV`) is **not touched until the end**, and then it is run with no changes.
 - Keep notes on how we use AI (prompts, what it wrote, what we changed). The README needs a section on it.
 - At the defense, **each of us** must be able to explain every stage, every setting and every number. Read each other's notebooks.
 
@@ -52,7 +52,7 @@
   - With NumPy 2, add `np.asfarray = lambda a, dtype=float: np.asarray(a, dtype=dtype)` before importing `motmetrics`.
 - [ ] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
 - [ ] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
-- [ ] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `IMG_7479.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
+- [ ] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `NightVideo.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
 
 ## Hand-in
 
