@@ -16,9 +16,8 @@
 
 ## Part 1: Finish the baseline
 
-- [ ] **Record a longer day clip** (8–10 min) with the same framing (same balcony, same height, phone fixed), at a busier time. The current day footage is only about 2.6 min, with about 5 bikes, which is not enough to split into training and test frames.
-  - If the framing changes, re-check the ROI polygon and `LINE_Y` in notebook 01.
-- [ ] **Count by hand (ground truth).** Fill in `ground_truth/<clip>.csv` with one row per person crossing the red line:
+- [x] **Record a longer day clip.** `LongVideo.MOV` (11 min, about 14 bikes) is now the main clip. Its framing is wider than the first two day clips, so notebook 01 was re-tuned for it (ROI, `LINE_Y = 250`, speed measured near the line, thresholds 65 and 130 px/s). Note that the camera moved slightly at about 368 s and 655 s.
+- [ ] **Count by hand (ground truth).** Fill in `ground_truth/LongVideo.csv` with one row per person crossing the red line (`LINE_Y = 250`, at about 45 % of the image height from the top):
   ```
   time_s,direction,class
   12.4,down,walker

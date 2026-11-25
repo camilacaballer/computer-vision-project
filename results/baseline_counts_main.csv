@@ -1,4 +1,4 @@
 pred_class,up,down,total
-cyclist,1,4,5
-runner,2,2,4
-walker,6,4,10
+cyclist,12,8,20
+runner,21,26,47
+walker,7,5,12
