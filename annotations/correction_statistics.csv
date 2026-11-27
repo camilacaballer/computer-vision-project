@@ -1,2 +1,4 @@
 split,images,original_boxes,added,deleted,resized,final_boxes,cyclists,runners,walkers
 train,150,202,7,8,18,201,26,108,67
+val,30,58,5,2,6,61,14,19,28
+test,50,97,3,2,1,98,5,75,18

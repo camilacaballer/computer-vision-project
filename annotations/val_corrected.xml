@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>2797762</id>
+      <name>LongVideo - Validation</name>
+      <size>30</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-11-27 15:51:11.296132+00:00</created>
+      <updated>2026-11-27 17:00:48.530323+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>29</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4771364</id>
+          <start>0</start>
+          <stop>29</stop>
+          <url>https://app.cvat.ai/api/tasks/2797762/dataset/export/api/jobs/4775699</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>camilacaballer</username>
+        <email>c.caballero11@uniandes.edu.co</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>person</name>
+          <color>#c06060</color>
+          <type>any</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>bicycle</name>
+          <color>#b83df5</color>
+          <type>rectangle</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>cyclist</name>
+          <color>#3d3df5</color>
+          <type>rectangle</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>runner</name>
+          <color>#fa3253</color>
+          <type>rectangle</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>walker</name>
+          <color>#13887a</color>
+          <type>rectangle</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-11-27 17:01:27.748073+00:00</dumped>
+  </meta>
+  <image id="0" name="LongVideo_0378.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="644.37" ytl="789.33" xbr="713.92" ybr="937.80" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="303.88" ytl="0.34" xbr="331.60" ybr="68.42" z_order="0">
+    </box>
+  </image>
+  <image id="1" name="LongVideo_0379.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="640.22" ytl="658.01" xbr="703.79" ybr="788.25" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="290.31" ytl="0.12" xbr="318.26" ybr="60.91" z_order="0">
+    </box>
+  </image>
+  <image id="2" name="LongVideo_0380.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="638.53" ytl="550.86" xbr="699.36" ybr="685.37" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="278.46" ytl="0.46" xbr="318.18" ybr="86.37" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="443.55" ytl="0.23" xbr="463.61" ybr="36.16" z_order="0">
+    </box>
+  </image>
+  <image id="3" name="LongVideo_0384.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="654.45" ytl="248.86" xbr="700.09" ybr="380.92" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="249.80" ytl="0.91" xbr="293.14" ybr="130.26" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="334.02" ytl="388.00" xbr="391.14" ybr="580.60" z_order="0">
+    </box>
+  </image>
+  <image id="4" name="LongVideo_0385.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="650.80" ytl="192.06" xbr="695.21" ybr="318.84" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="246.28" ytl="0.00" xbr="292.10" ybr="142.77" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="282.45" ytl="716.69" xbr="353.60" ybr="927.10" z_order="0">
+    </box>
+  </image>
+  <image id="5" name="LongVideo_0386.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="649.36" ytl="138.63" xbr="690.84" ybr="264.90" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="253.00" ytl="4.79" xbr="295.81" ybr="151.59" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="140.78" ytl="1144.30" xbr="284.88" ybr="1330.59" z_order="0">
+    </box>
+  </image>
+  <image id="6" name="LongVideo_0393.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="639.45" ytl="933.31" xbr="725.40" ybr="1128.34" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="214.49" ytl="128.27" xbr="267.97" ybr="283.06" z_order="0">
+    </box>
+  </image>
+  <image id="7" name="LongVideo_0394.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="632.39" ytl="575.91" xbr="704.31" ybr="737.71" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="199.30" ytl="151.50" xbr="261.19" ybr="312.98" z_order="0">
+    </box>
+  </image>
+  <image id="8" name="LongVideo_0395.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="628.53" ytl="330.48" xbr="691.44" ybr="515.43" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="191.69" ytl="176.13" xbr="250.81" ybr="341.18" z_order="0">
+    </box>
+  </image>
+  <image id="9" name="LongVideo_0407.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="7.17" ytl="621.64" xbr="134.08" ybr="785.33" z_order="0">
+    </box>
+  </image>
+  <image id="10" name="LongVideo_0408.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="0.00" ytl="657.83" xbr="112.34" ybr="831.29" z_order="0">
+    </box>
+  </image>
+  <image id="11" name="LongVideo_0409.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="0.00" ytl="762.58" xbr="99.88" ybr="920.27" z_order="0">
+    </box>
+  </image>
+  <image id="12" name="LongVideo_0426.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="315.48" ytl="345.90" xbr="373.24" ybr="499.87" z_order="0">
+    </box>
+  </image>
+  <image id="13" name="LongVideo_0427.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="252.57" ytl="595.88" xbr="329.77" ybr="760.63" z_order="0">
+    </box>
+  </image>
+  <image id="14" name="LongVideo_0428.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="170.20" ytl="982.58" xbr="277.63" ybr="1134.40" z_order="0">
+    </box>
+  </image>
+  <image id="15" name="LongVideo_0432.jpg" width="1080" height="1920">
+  </image>
+  <image id="16" name="LongVideo_0433.jpg" width="1080" height="1920">
+    <box label="cyclist" source="manual" occluded="0" xtl="556.50" ytl="564.82" xbr="652.50" ybr="758.30" z_order="0">
+    </box>
+  </image>
+  <image id="17" name="LongVideo_0454.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="311.24" ytl="477.45" xbr="376.96" ybr="618.11" z_order="0">
+    </box>
+  </image>
+  <image id="18" name="LongVideo_0455.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="265.90" ytl="726.11" xbr="347.14" ybr="880.01" z_order="0">
+    </box>
+  </image>
+  <image id="19" name="LongVideo_0456.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="166.17" ytl="1088.49" xbr="297.76" ybr="1190.17" z_order="0">
+    </box>
+  </image>
+  <image id="20" name="LongVideo_0465.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="709.75" ytl="0.18" xbr="736.96" ybr="75.93" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="246.92" ytl="612.97" xbr="318.69" ybr="750.54" z_order="0">
+    </box>
+  </image>
+  <image id="21" name="LongVideo_0466.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="371.22" ytl="0.00" xbr="409.06" ybr="100.17" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="707.85" ytl="0.00" xbr="737.69" ybr="108.77" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="205.05" ytl="897.08" xbr="279.81" ybr="1028.67" z_order="0">
+    </box>
+  </image>
+  <image id="22" name="LongVideo_0469.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="310.82" ytl="162.23" xbr="360.40" ybr="290.29" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="663.78" ytl="66.73" xbr="697.29" ybr="184.47" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="559.64" ytl="839.12" xbr="638.16" ybr="1035.24" z_order="0">
+    </box>
+  </image>
+  <image id="23" name="LongVideo_0470.jpg" width="1080" height="1920">
+    <box label="cyclist" source="manual" occluded="0" xtl="563.94" ytl="490.35" xbr="626.72" ybr="658.87" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="661.49" ytl="91.54" xbr="704.41" ybr="211.65" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="284.95" ytl="253.00" xbr="336.42" ybr="391.53" z_order="0">
+    </box>
+  </image>
+  <image id="24" name="LongVideo_0472.jpg" width="1080" height="1920">
+    <box label="runner" source="manual" occluded="0" xtl="183.52" ytl="513.23" xbr="258.30" ybr="663.51" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="682.38" ytl="143.85" xbr="718.63" ybr="279.78" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="565.83" ytl="136.60" xbr="610.54" ybr="264.66" z_order="0">
+    </box>
+  </image>
+  <image id="25" name="LongVideo_0473.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="693.51" ytl="165.73" xbr="733.63" ybr="314.12" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="567.84" ytl="39.27" xbr="607.24" ybr="160.68" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="115.33" ytl="726.62" xbr="208.04" ybr="867.18" z_order="0">
+    </box>
+  </image>
+  <image id="26" name="LongVideo_0474.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="696.75" ytl="182.37" xbr="742.39" ybr="325.56" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="1.99" ytl="1029.92" xbr="154.16" ybr="1174.75" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="565.33" ytl="0.26" xbr="596.71" ybr="72.00" z_order="0">
+    </box>
+  </image>
+  <image id="27" name="LongVideo_0484.jpg" width="1080" height="1920">
+    <box label="walker" source="manual" occluded="0" xtl="683.73" ytl="188.56" xbr="731.35" ybr="329.13" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="289.46" ytl="493.99" xbr="356.51" ybr="656.69" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="441.56" ytl="368.17" xbr="497.30" ybr="535.20" z_order="0">
+    </box>
+  </image>
+  <image id="28" name="LongVideo_0485.jpg" width="1080" height="1920">
+    <box label="cyclist" source="manual" occluded="0" xtl="611.87" ytl="825.22" xbr="690.46" ybr="1009.49" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="680.67" ytl="232.80" xbr="727.66" ybr="363.66" z_order="0">
+    </box>
+    <box label="runner" source="manual" occluded="0" xtl="211.09" ytl="882.50" xbr="299.80" ybr="1041.64" z_order="0">
+    </box>
+    <box label="cyclist" source="manual" occluded="0" xtl="402.95" ytl="741.66" xbr="477.43" ybr="928.00" z_order="0">
+    </box>
+  </image>
+  <image id="29" name="LongVideo_0486.jpg" width="1080" height="1920">
+    <box label="cyclist" source="manual" occluded="0" xtl="564.68" ytl="416.33" xbr="619.91" ybr="572.80" z_order="0">
+    </box>
+    <box label="walker" source="manual" occluded="0" xtl="694.92" ytl="281.54" xbr="752.77" ybr="428.53" z_order="0">
+    </box>
+  </image>
+</annotations>
