@@ -17,13 +17,15 @@
 ## Part 1: Finish the baseline
 
 - [x] **Record a longer day clip.** `LongVideo.MOV` (11 min, about 14 bikes) is now the main clip. Its framing is wider than the first two day clips, so notebook 01 was re-tuned for it (ROI, `LINE_Y = 250`, speed measured near the line, thresholds 65 and 130 px/s). Note that the camera moved slightly at about 368 s and 655 s.
-- [ ] **Count by hand (ground truth).** Fill in `ground_truth/LongVideo.csv` with one row per person crossing the red line (`LINE_Y = 250`, at about 45 % of the image height from the top):
+- [x] **Count by hand (ground truth).** Fill in `ground_truth/LongVideo.csv` with one row per person crossing the red line (`LINE_Y = 250`, at about 45 % of the image height from the top):
   ```
   time_s,direction,class
   12.4,down,walker
   ```
-  `direction` is `up` or `down`. `class` is `cyclist`, `runner` or `walker`. Two people should count separately and then compare their counts.
-- [ ] **Re-run notebook 01** on all day clips. This gives the baseline error against the hand count, which is the Part 1 milestone.
+  `direction` is `up` or `down`. `class` is `cyclist`, `runner` or `walker`. Use `src/manual_count.py` (keys 1–6, see its help line).
+  - First count done by one person: `ground_truth/LongVideo_manual_1.csv` (71 people: 14 cyclists, 49 runners, 8 walkers).
+  - Quick check instead of a second full count: a second person re-watches only the ~20 moments where the hand count and the baseline disagree (about 5 min). People missed by both cannot be caught this way: say so in the limits.
+- [x] **Re-run notebook 01** on `LongVideo`. Baseline error against the hand count: 79 events for 71 people; 59 correct, 11 wrong class, 9 extra, 1 missed (see the README results table). **Part 1 milestone done.**
 
 ## Part 2: Annotated frames, split in time
 

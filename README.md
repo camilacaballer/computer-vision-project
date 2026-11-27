@@ -64,6 +64,22 @@ data/videos/
 └── NightVideo.MOV   hard clip (night, about 3.5 min)
 ```
 
+## Results
+
+**Question:** how many cyclists, runners and walkers pass along the path, in each direction?
+
+**Ground truth:** `ground_truth/LongVideo.csv`, 71 people counted by hand on the main clip (`LongVideo`, 11 min) with `src/manual_count.py`: 14 cyclists, 49 runners, 8 walkers.
+
+Counts are given as `up / down`. "Abs. error" is the sum of absolute errors over the 6 cells class × direction. "Events" compares each counted person with the hand count (see notebook 01, section 8).
+
+| Method | Cyclists | Runners | Walkers | Total | Abs. error | Events: correct / wrong class / extra / missed |
+|---|---|---|---|---|---|---|
+| Hand count (ground truth) | 8 / 6 | 24 / 25 | 5 / 3 | 71 | 0 | — |
+| Classical baseline (MOG2 + speed) | 12 / 8 | 21 / 26 | 7 / 5 | 79 | 14 | 59 / 11 / 9 / 1 |
+| Pretrained YOLO + tracking | *Part 4* | | | | | |
+| Fine-tuned YOLO + tracking | *Part 4* | | | | | |
+| Multimodal LLM | *Part 3* | | | | | |
+
 ## AI Usage
 
 The use of AI tools during the development of this project will be documented in this section.
