@@ -29,7 +29,7 @@
 
 ## Part 2: Annotated frames, split in time
 
-- [ ] **Decide the classes.** Proposal: train YOLO with 3 classes (`cyclist`, `runner`, `walker`). The pretrained COCO model only knows `person` and `bicycle`, so telling runners from walkers is what fine-tuning adds. A fallback is to classify by track speed, and we can compare the two.
+- [x] **Decide the classes.** Decided: YOLO with 3 classes, `cyclist` (0), `runner` (1), `walker` (2). The pretrained COCO model only knows `person` and `bicycle`, and Part 1 showed that speed does not separate runners from cyclists, so the detector must learn it from the shape. Definitions, box rules and doubtful cases are in [`annotations/GUIDELINES.md`](annotations/GUIDELINES.md): **read it before annotating**. Risk: only 8 walkers in the clip. Fallback: merge runner and walker and separate them by track speed, then compare.
 - [ ] **Extract frames** (new notebook `02_frames_and_annotation.ipynb`):
   - ~150 **training** frames from the first minutes and ~50 **test** frames from the last minutes, with a gap between them. The split is in time, not random, because neighbouring frames look almost the same and a random split overrates the model.
   - Take about 1 frame per second (not every frame), and keep frames that have people in them.
