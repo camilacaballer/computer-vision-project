@@ -30,11 +30,11 @@
 ## Part 2: Annotated frames, split in time
 
 - [x] **Decide the classes.** Decided: YOLO with 3 classes, `cyclist` (0), `runner` (1), `walker` (2). The pretrained COCO model only knows `person` and `bicycle`, and Part 1 showed that speed does not separate runners from cyclists, so the detector must learn it from the shape. Definitions, box rules and doubtful cases are in [`annotations/GUIDELINES.md`](annotations/GUIDELINES.md): **read it before annotating**. Risk: only 8 walkers in the clip. Fallback: merge runner and walker and separate them by track speed, then compare.
-- [ ] **Extract frames** (new notebook `02_frames_and_annotation.ipynb`):
+- [x] **Extract frames** (new notebook `02_frames_and_annotation.ipynb`):
   - ~150 **training** frames from the first minutes and ~50 **test** frames from the last minutes, with a gap between them. The split is in time, not random, because neighbouring frames look almost the same and a random split overrates the model.
   - Take about 1 frame per second (not every frame), and keep frames that have people in them.
-- [ ] **Pre-label** the frames with pretrained YOLO11n, then upload them to CVAT (or Roboflow) and correct the boxes. **Count how many boxes we had to correct**, because the project statement asks for it.
-- [ ] **Export** the annotations in YOLO format into `annotations/` (this folder goes in Git).
+- [x] **Pre-label** the frames with pretrained YOLO11n, then upload them to CVAT (or Roboflow) and correct the boxes. **Count how many boxes we had to correct**, because the project statement asks for it.
+- [x] **Export** the annotations in YOLO format into `annotations/` (this folder goes in Git).
 
 ## Part 3: Fine-tuned detector and LLM baseline
 
