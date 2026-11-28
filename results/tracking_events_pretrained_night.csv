@@ -1,0 +1,6 @@
+id,time_s,direction,speed_px_s,frames,class
+4,17.9,up,79.7,18,runner
+17,87.1,down,82.8,32,runner
+21,97.8,down,172.9,81,cyclist
+23,119.8,down,44.9,91,walker
+32,169.8,up,189.5,60,cyclist

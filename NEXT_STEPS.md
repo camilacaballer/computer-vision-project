@@ -54,7 +54,7 @@
   - With NumPy 2, add `np.asfarray = lambda a, dtype=float: np.asarray(a, dtype=dtype)` before importing `motmetrics`.
 - [x] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
 - [ ] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
-- [ ] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `NightVideo.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
+- [x] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `NightVideo.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
 
 ## Hand-in
 

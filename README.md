@@ -156,3 +156,16 @@ The count barely depends on the tracker (45 of 48 people right in the tuning min
 
 **Tracking metrics (IDF1, MOTA)** on 40 s annotated in CVAT (520–560 s): *pending, see `annotations/TRACKING_GUIDELINES.md`.*
 
+## Hard clip: night (`notebooks/06_hard_clip.ipynb`)
+
+Every method run **once and unchanged** on `NightVideo` (3.5 min, 23.98 fps, after sunset), against a hand count of 43 people (20 cyclists, 11 runners, 12 walkers) made after the pipeline was closed.
+
+| Method | Day: correct (of 71) | Night: correct (of 43) | Night: extra | Night: missed |
+|---|---|---|---|---|
+| Classical baseline (MOG2 + speed) | 59 (83 %) | 35 (81 %) | 24 | 5 |
+| Pretrained YOLO11n + ByteTrack | 51 (72 %) | 4 (9 %) | 0 | 38 |
+| **Fine-tuned YOLO11n + ByteTrack** | **67 (94 %)** | **4 (9 %)** | 0 | 33 |
+| Multimodal LLM (Gemini) | 20 (28 %) | 17 (40 %) | 17 | 23 |
+
+**Why the fine-tuned pipeline drops:** the **detector** was trained on one bright afternoon. At night, the best box near the line has a median confidence of 0.49 (0.93 by day), and for half of the people it never reaches `new_track_thresh = 0.5`, so no track starts. The few weak detections flicker and the **tracker** breaks them into short tracks that do not cross the line. The classical baseline survives because MOG2 only needs moving pixels, but headlight beams add 24 false events. The LLM's better score at night is an artifact: it answers `down` for every crossing, and more people go down at night.
+

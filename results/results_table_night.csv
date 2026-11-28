@@ -1,0 +1,5 @@
+method,day: correct / 71,day: abs. error,night: correct / 43,night: abs. error,night: total,night: wrong class,night: extra,night: missed,day: % correct,night: % correct
+Classical baseline (MOG2 + speed),59,14,35,25,62,3,24,5,83.0,81.0
+Fine-tuned YOLO11n + ByteTrack,67,5,4,33,10,6,0,33,94.0,9.0
+Pretrained YOLO11n + ByteTrack,51,21,4,38,5,1,0,38,72.0,9.0
+Multimodal LLM (Gemini 3.1 Flash-Lite),20,74,17,36,37,3,17,23,28.0,40.0

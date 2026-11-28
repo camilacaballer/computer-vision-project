@@ -1,0 +1,44 @@
+{
+ "0": {
+  "seconds": 15.037166118621826,
+  "text": "[\n  {\"time_s\": 16.5, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 18.5, \"direction\": \"down\", \"class\": \"runner\"},\n  {\"time_s\": 26.5, \"direction\": \"down\", \"class\": \"cyclist\"}\n]",
+  "tokens_in": 64604,
+  "tokens_out": 80
+ },
+ "1": {
+  "seconds": 17.678683757781982,
+  "text": "[\n  {\n    \"time_s\": 36.0,\n    \"direction\": \"down\",\n    \"class\": \"walker\"\n  },\n  {\n    \"time_s\": 40.0,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  },\n  {\n    \"time_s\": 40.5,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  },\n  {\n    \"time_s\": 53.0,\n    \"direction\": \"down\",\n    \"class\": \"cyclist\"\n  },\n  {\n    \"time_s\": 58.5,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  },\n  {\n    \"time_s\": 59.0,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  }\n]",
+  "tokens_in": 64605,
+  "tokens_out": 214
+ },
+ "2": {
+  "seconds": 17.46878981590271,
+  "text": "[\n  {\n    \"time_s\": 63.5,\n    \"direction\": \"down\",\n    \"class\": \"cyclist\"\n  },\n  {\n    \"time_s\": 86.6,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  },\n  {\n    \"time_s\": 88.6,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  }\n]",
+  "tokens_in": 64605,
+  "tokens_out": 109
+ },
+ "3": {
+  "seconds": 16.87883710861206,
+  "text": "[\n  {\n    \"time_s\": 90.6,\n    \"direction\": \"down\",\n    \"class\": \"runner\"\n  },\n  {\n    \"time_s\": 97.1,\n    \"direction\": \"down\",\n    \"class\": \"cyclist\"\n  },\n  {\n    \"time_s\": 102.1,\n    \"direction\": \"down\",\n    \"class\": \"cyclist\"\n  },\n  {\n    \"time_s\": 119.6,\n    \"direction\": \"down\",\n    \"class\": \"cyclist\"\n  }\n]",
+  "tokens_in": 64606,
+  "tokens_out": 148
+ },
+ "4": {
+  "seconds": 14.45068907737732,
+  "text": "[\n  {\"time_s\": 122.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 129.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 130.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 141.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 142.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 143.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 144.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 145.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 146.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 147.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 148.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 149.6, \"direction\": \"down\", \"class\": \"cyclist\"}\n]",
+  "tokens_in": 64607,
+  "tokens_out": 327
+ },
+ "5": {
+  "seconds": 9.93524718284607,
+  "text": "[\n  {\"time_s\": 153.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 156.1, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 160.1, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 164.6, \"direction\": \"down\", \"class\": \"runner\"},\n  {\"time_s\": 169.6, \"direction\": \"down\", \"class\": \"cyclist\"}\n]",
+  "tokens_in": 64607,
+  "tokens_out": 137
+ },
+ "6": {
+  "seconds": 12.605391025543213,
+  "text": "[\n  {\"time_s\": 180.1, \"direction\": \"down\", \"class\": \"runner\"},\n  {\"time_s\": 182.6, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 188.1, \"direction\": \"down\", \"class\": \"cyclist\"},\n  {\"time_s\": 205.6, \"direction\": \"down\", \"class\": \"cyclist\"}\n]",
+  "tokens_in": 61388,
+  "tokens_out": 110
+ }
+}
