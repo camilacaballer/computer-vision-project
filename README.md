@@ -31,7 +31,7 @@ Both clips: iPhone, HEVC, 1080 × 1920 portrait (OpenCV applies the rotation sto
 | Hand count, main clip | `ground_truth/LongVideo.csv` | one row per person crossing the counting line (`time_s`, `direction`, `class`), with `src/manual_count.py`, by one person |
 | Hand count, hard clip | `ground_truth/NightVideo.csv` | same tool and rules, by one person, after the pipeline was closed |
 | Detection labels | `annotations/labels/{train,val,test}/` (YOLO format), `annotations/*_corrected.xml` (CVAT) | 230 frames, pre-labeled by the pretrained YOLO, corrected in CVAT following `annotations/GUIDELINES.md` |
-| Tracking ground truth | `annotations/tracking/LongVideo_520-560s_mot.zip` (MOT 1.1) | 40 s annotated as tracks in CVAT, following `annotations/TRACKING_GUIDELINES.md` (*in progress*) |
+| Tracking ground truth | `annotations/tracking/LongVideo_520-560s_mot.zip` (MOT 1.1) | 40 s (520–560 s, test minutes, 11 people) annotated as tracks in CVAT, following `annotations/TRACKING_GUIDELINES.md` |
 
 **Split in time** for the detector (frames next to each other look almost the same, so a random split would overrate the model):
 
@@ -81,6 +81,7 @@ Notebook 04 calls the Gemini API. Put the key in a file `.env` at the root of th
 | `04_llm_baseline` | Gemini on the whole main clip: error, cost, time | ~7 min of API calls (seconds from the stored answers) | `llm_responses.json`, `llm_events_main.csv` |
 | `05_tracking_and_count` | detection + ByteTrack + line count, tracker settings, results table, IDF1 / MOTA | ~8 min (1 min from the stored detections) | `detections_*_LongVideo.csv.gz`, `tracking_events_*_main.csv`, `results_table_main.csv` |
 | `06_hard_clip` | every method, unchanged, on the night clip; why it drops | ~5 min (seconds from the stored results) | `*_night.csv`, `results_table_night.csv` |
+| `07_live_demo` | **live run** of detection + tracking + counting on a chosen part of a clip, annotated video with blurred faces, count against the hand count, tracker variants | ~30 s for 40 s of video | `demo/*.mp4` (not in Git) |
 
 The shared code is in `src/`: `pipeline.py` (detection, tracking, counting), `evaluation.py` (scoring against the hand count, IDF1 / MOTA), `manual_count.py` (hand count tool), `make_tracking_clip.py`.
 
@@ -148,12 +149,14 @@ Per class (fine-tuned): cyclist AP50 1.000 (5 boxes only), runner 0.980, walker 
 
 ### Tracking, 40 s annotated (520–560 s)
 
-| Detector + ByteTrack | IDF1 | MOTA | ID switches |
-|---|---|---|---|
-| Pretrained | *pending* | | |
-| Fine-tuned | *pending* | | |
+11 people, 2,735 true boxes, annotated in CVAT; a tracked box matches a true box if IoU ≥ 0.5.
 
-*Computed by notebook 05, section 6, once the CVAT export is in `annotations/tracking/`.*
+| Detector + ByteTrack | IDF1 | MOTA | ID switches | Missed boxes | False boxes |
+|---|---|---|---|---|---|
+| Pretrained | 0.800 | 0.646 | 0 | 798 | 170 |
+| **Fine-tuned** | **0.883** | **0.775** | **0** | 409 | 206 |
+
+The tracker never swaps two people (0 ID switches, including two runners crossing in opposite directions at 537 s and a group at 548 s). The scores are lowered by **missed boxes**: 309 of the fine-tuned model's 409 are at the top of the frame, where people are 15–20 px tall; near the counting line only 18 are missed. IDF1 is higher than MOTA because identities are kept while far boxes are missed.
 
 ### Hard clip, run once and unchanged (43 people)
 
@@ -190,7 +193,7 @@ Which stage causes each error of the final measure:
 | Fine-tuned pipeline, night | 33 of 43 missed | **detection**, then tracking: the best box near the line has a median confidence of 0.49 (0.93 by day); for half of the people it never reaches 0.5, so no track starts, and the few weak boxes flicker and give short tracks that do not cross the line | e.g. 14.6 s, 61.9 s, 153.6 s |
 | Classical baseline, night | 24 extra events | **background subtraction**: the beam of the bike headlights moving on the asphalt | — |
 
-**Which number to trust.** mAP50 is near 1 for both detectors and no longer separates them; recall (0.87 → 0.98) and the count say more. The total count hides errors that cancel (the LLM's total is close to the truth while it gets most events wrong), so the results are given event by event. The test-minutes rows are the fairest comparison, but with 23 people one error moves them by 4 points.
+**Which number to trust.** mAP50 is near 1 for both detectors and no longer separates them; recall (0.87 → 0.98) and the count say more. IDF1 (0.88) shows that the tracker is not the weak stage: it scores every frame, far away included, while the count only needs each person near the line. The total count hides errors that cancel (the LLM's total is close to the truth while it gets most events wrong), so the results are given event by event. The test-minutes rows are the fairest comparison, but with 23 people one error moves them by 4 points.
 
 ## 7 · Limits
 
@@ -224,7 +227,7 @@ Gemini 3.1 Flash-Lite is also one of the evaluated methods (notebook 04): that u
 
 ```
 README.md, requirements.txt, NEXT_STEPS.md
-notebooks/      01–06, run from top to bottom with their outputs
+notebooks/      01–07, run from top to bottom with their outputs
 src/            pipeline.py, evaluation.py, manual_count.py, make_tracking_clip.py
 ground_truth/   hand counts (LongVideo.csv, NightVideo.csv)
 annotations/    detection labels (YOLO + CVAT), guidelines, tracking ground truth

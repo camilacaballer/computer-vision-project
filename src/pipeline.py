@@ -33,7 +33,8 @@ TRACKER = dict(track_high_thresh=0.25, track_low_thresh=0.1, new_track_thresh=0.
 
 
 # ---------------------------------------------------------------- 1. detection
-def detect_video(model, video, conf=0.05, imgsz=640, device="cpu", batch=32, classes=None, agnostic_nms=False):
+def detect_video(model, video, conf=0.05, imgsz=640, device="cpu", batch=32, classes=None, agnostic_nms=False,
+                 start_frame=0, end_frame=None):
     """Run the detector on every frame. Returns one row per box and the video info.
 
     conf=0.05 keeps low-confidence boxes too: ByteTrack uses boxes between
@@ -41,11 +42,15 @@ def detect_video(model, video, conf=0.05, imgsz=640, device="cpu", batch=32, cla
     agnostic_nms=True removes overlapping boxes whatever their class. YOLO's
     default NMS works per class, so one person can keep a `runner` box and a
     `walker` box on top of each other, which become two tracks and two counts.
+    start_frame / end_frame: process only this part of the video (the live demo);
+    frame numbers in the output stay those of the full video.
     """
     cap = cv2.VideoCapture(str(video))
     info = dict(fps=cap.get(cv2.CAP_PROP_FPS), n_frames=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
                 width=int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), height=int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
-    rows, frames, index = [], [], 0
+    rows, frames, index = [], [], start_frame
+    if start_frame:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
 
     def flush():
         for k, r in enumerate(model.predict(frames, imgsz=imgsz, conf=conf, device=device, classes=classes,
@@ -56,7 +61,7 @@ def detect_video(model, video, conf=0.05, imgsz=640, device="cpu", batch=32, cla
 
     while True:
         ok, frame = cap.read()
-        if not ok:
+        if not ok or (end_frame is not None and index >= end_frame):
             break
         frames.append(frame)
         index += 1
@@ -66,7 +71,8 @@ def detect_video(model, video, conf=0.05, imgsz=640, device="cpu", batch=32, cla
     if frames:
         flush()
     cap.release()
-    info["n_frames"] = index
+    if start_frame == 0 and end_frame is None:
+        info["n_frames"] = index
     return pd.DataFrame(rows, columns=["frame", "cx", "cy", "w", "h", "conf", "cls"]), info
 
 
@@ -91,11 +97,12 @@ class _Boxes:
         return _Boxes(self.xywh[mask], self.conf[mask], self.cls[mask])
 
 
-def run_tracker(dets, n_frames, **settings):
+def run_tracker(dets, n_frames, first_frame=0, **settings):
     """ByteTrack on saved detections. Returns one row per tracked box, with its track ID.
 
     Every frame is passed to the tracker, also the frames with no box, so that a
     lost track ages and is removed after `track_buffer` frames.
+    Frames first_frame ... n_frames - 1 are tracked (first_frame > 0 for a part of the video).
     """
     from ultralytics.trackers.byte_tracker import BYTETracker
 
@@ -103,7 +110,7 @@ def run_tracker(dets, n_frames, **settings):
     by_frame = {f: g for f, g in dets.groupby("frame")}
     empty = _Boxes(np.zeros((0, 4), np.float32), np.zeros(0, np.float32), np.zeros(0, np.float32))
     out = []
-    for f in range(n_frames):
+    for f in range(first_frame, n_frames):
         g = by_frame.get(f)
         boxes = empty if g is None else _Boxes(g[["cx", "cy", "w", "h"]].to_numpy(np.float32),
                                                 g["conf"].to_numpy(np.float32), g["cls"].to_numpy(np.float32))

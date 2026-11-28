@@ -50,16 +50,16 @@
 
 - [x] **Tracking** (notebook `05_tracking_and_count.ipynb`): use `model.track` with ByteTrack or BoT-SORT. Tune and **justify** the settings (`track_high_thresh`, `match_thresh`, `track_buffer`, ...). For example, people walking in pairs is the case that broke the baseline.
 - [x] **Measure:** count each track when it crosses the line, with its direction. Give each track one class by majority vote over its frames.
-- [ ] **Tracking ground truth:** annotate 30–60 s as tracks in CVAT (interpolating between key frames), export in MOT format, and score with `motmetrics` (IDF1 and MOTA).
+- [x] **Tracking ground truth:** annotate 30–60 s as tracks in CVAT (interpolating between key frames), export in MOT format, and score with `motmetrics` (IDF1 and MOTA).
   - With NumPy 2, add `np.asfarray = lambda a, dtype=float: np.asarray(a, dtype=dtype)` before importing `motmetrics`.
 - [x] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
-- [ ] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
+- [x] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
 - [x] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `NightVideo.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
 
 ## Hand-in
 
 - [ ] Every notebook is run from top to bottom with its outputs saved.
-- [ ] `requirements.txt` is complete (add `ultralytics`, `motmetrics`, and the LLM client we use).
-- [ ] The README covers the question, the data, the pipeline, the results table, the error analysis, the limits and our use of AI.
+- [x] `requirements.txt` is complete (add `ultralytics`, `motmetrics`, and the LLM client we use).
+- [x] The README covers the question, the data, the pipeline, the results table, the error analysis, the limits and our use of AI.
 - [ ] The repo is private and shared with the teacher. The video link (and the weights link) is in the README.
 - [ ] Defense prep: a 5-min presentation, a live run that works on a laptop, faces blurred in anything we show, and everyone able to explain every part.
