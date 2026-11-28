@@ -38,9 +38,9 @@
 
 ## Part 3: Fine-tuned detector and LLM baseline
 
-- [ ] **Pretrained baseline:** run YOLO11n (COCO) on the 50 test frames and report the mAP. Map `bicycle`+`person` to `cyclist` and `person` to the other classes. Note that it cannot separate runners from walkers.
-- [ ] **Fine-tune YOLO11n** on Colab (GPU) with our training frames (notebook `03_detector_finetune.ipynb`). Report mAP50 and mAP50-95, overall and per class, on the same test frames. Save the weights outside Git (`*.pt` is ignored) and share them by link.
-- [ ] **Multimodal LLM baseline** (notebook `04_llm_baseline.ipynb`): send frames from the same clip to an LLM (Gemini, GPT or Claude), ask our question, and record:
+- [x] **Pretrained baseline:** YOLO11n (COCO) on the 50 test frames, scored on finding people (class-agnostic, since it has no runner or walker): mAP50 0.930, mAP50-95 0.741, recall 0.867 (notebook `03_detector_finetune.ipynb`).
+- [x] **Fine-tune YOLO11n** (notebook `03_detector_finetune.ipynb`): test mAP50 0.977, mAP50-95 0.767 with the 3 classes; recall 0.98 for finding people. Weights in `models/yolo11n_finetuned.pt` (not in Git): **upload them to the OneDrive folder**.
+- [x] **Multimodal LLM baseline** (notebook `04_llm_baseline.ipynb`): send frames from the same clip to an LLM (Gemini, GPT or Claude), ask our question, and record:
   - its answer and its error against the hand count
   - the cost (tokens or price)
   - the time it takes
@@ -48,11 +48,11 @@
 
 ## Part 4: Tracking, final measure and hard clip
 
-- [ ] **Tracking** (notebook `05_tracking_and_count.ipynb`): use `model.track` with ByteTrack or BoT-SORT. Tune and **justify** the settings (`track_high_thresh`, `match_thresh`, `track_buffer`, ...). For example, people walking in pairs is the case that broke the baseline.
-- [ ] **Measure:** count each track when it crosses the line, with its direction. Give each track one class by majority vote over its frames.
+- [x] **Tracking** (notebook `05_tracking_and_count.ipynb`): use `model.track` with ByteTrack or BoT-SORT. Tune and **justify** the settings (`track_high_thresh`, `match_thresh`, `track_buffer`, ...). For example, people walking in pairs is the case that broke the baseline.
+- [x] **Measure:** count each track when it crosses the line, with its direction. Give each track one class by majority vote over its frames.
 - [ ] **Tracking ground truth:** annotate 30–60 s as tracks in CVAT (interpolating between key frames), export in MOT format, and score with `motmetrics` (IDF1 and MOTA).
   - With NumPy 2, add `np.asfarray = lambda a, dtype=float: np.asarray(a, dtype=dtype)` before importing `motmetrics`.
-- [ ] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
+- [x] **Results table**, one row per method (classical, pretrained YOLO + tracking, fine-tuned YOLO + tracking, LLM), with counts per class and direction, the error against the hand count, the time and the cost.
 - [ ] **Error analysis:** show the frames where the pipeline fails and say which stage causes it (detection, tracking, classification or line crossing).
 - [ ] **Hard clip** (notebook `06_hard_clip.ipynb`): run everything **unchanged** on `NightVideo.MOV` (night), count it by hand, and explain the drop (bike lights, darkness, groups).
 

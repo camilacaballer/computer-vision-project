@@ -1,0 +1,9 @@
+period,method,cyclists (up/down),runners (up/down),walkers (up/down),total,abs. error,correct,wrong class,extra,missed
+whole clip,Classical baseline (MOG2 + speed),12 / 8,21 / 26,7 / 5,79,14,59,11,9,1
+whole clip,Pretrained YOLO11n + ByteTrack,4 / 9,22 / 16,7 / 4,62,21,51,11,0,9
+whole clip,Fine-tuned YOLO11n + ByteTrack,8 / 5,23 / 24,6 / 4,70,5,67,3,0,1
+whole clip,Multimodal LLM (Gemini 3.1 Flash-Lite),0 / 16,1 / 48,2 / 10,77,74,20,4,53,47
+test minutes only,Classical baseline (MOG2 + speed),5 / 5,7 / 6,1 / 2,26,15,17,6,3,0
+test minutes only,Pretrained YOLO11n + ByteTrack,1 / 4,10 / 5,1 / 0,21,8,17,4,0,2
+test minutes only,Fine-tuned YOLO11n + ByteTrack,0 / 2,11 / 8,1 / 0,22,1,22,0,0,1
+test minutes only,Multimodal LLM (Gemini 3.1 Flash-Lite),0 / 3,0 / 15,0 / 1,19,20,4,1,14,18

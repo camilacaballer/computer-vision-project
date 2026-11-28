@@ -1,0 +1,4 @@
+model,task,precision,recall,mAP50,mAP50-95
+Pretrained YOLO11n (COCO person),find people,0.878,0.867,0.93,0.741
+Fine-tuned YOLO11n (3 classes merged),find people,0.904,0.98,0.991,0.766
+Fine-tuned YOLO11n,find people + class,0.94,0.928,0.977,0.767

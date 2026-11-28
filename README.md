@@ -76,108 +76,83 @@ Counts are given as `up / down`. "Abs. error" is the sum of absolute errors over
 |---|---|---|---|---|---|---|
 | Hand count (ground truth) | 8 / 6 | 24 / 25 | 5 / 3 | 71 | 0 | — |
 | Classical baseline (MOG2 + speed) | 12 / 8 | 21 / 26 | 7 / 5 | 79 | 14 | 59 / 11 / 9 / 1 |
-| Pretrained YOLO + tracking | *Part 4* | | | | | |
-| Fine-tuned YOLO + tracking | *Part 4* | | | | | |
-| Multimodal LLM | *Part 3* | | | | | |
+| Pretrained YOLO11n + ByteTrack | 4 / 9 | 22 / 16 | 7 / 4 | 62 | 21 | 51 / 11 / 0 / 9 |
+| **Fine-tuned YOLO11n + ByteTrack** | **8 / 5** | **23 / 24** | **6 / 4** | **70** | **5** | **67 / 3 / 0 / 1** |
+| Multimodal LLM (Gemini 3.1 Flash-Lite) | 0 / 16 | 1 / 48 | 2 / 10 | 77 | 74 | 20 / 4 / 53 / 47 |
 
 ## AI Usage
 
 The use of AI tools during the development of this project will be documented in this section.
 
-## Part 3 — Baseline Experiments
+## Part 3 — Detector and multimodal LLM
 
-This part evaluates different approaches for detecting and classifying cyclists, runners, and walkers in video frames.
+### 3A–3B. Pretrained vs fine-tuned YOLO11n (`notebooks/03_detector_finetune.ipynb`)
 
-### 3A. Pretrained YOLO Baseline
+Both models are YOLO11n (same architecture, 2.6 M parameters). The pretrained one only knows the 80 COCO classes (`person`, `bicycle`, ... but no runner or walker); the fine-tuned one starts from it and is trained on our 150 training frames.
 
-A pretrained YOLOv8n model was evaluated without custom training. Since it was pretrained on the COCO dataset, it does not directly recognize our custom classes (cyclist, runner, walker).
+| Setting | Value | Why |
+|---|---|---|
+| Model | `yolo11n.pt` | Smallest YOLO11: trains on a laptop, runs in real time for the live demo |
+| Epochs | 50 | The validation mAP stops improving well before (best epoch: 23) |
+| Image size | 640 | People near the counting line stay 30–60 px tall |
+| Batch | 16 | Fits in memory on a laptop |
+| Best epoch chosen on | val (30 frames, 6:18–8:06) | Never on test |
+
+Results on the **50 test frames** (8:40–11:00, 98 boxes), never used for training or for choosing the epoch:
+
+| Model | Task | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|---|
+| Pretrained YOLO11n (COCO `person`) | find people | 0.878 | 0.867 | 0.930 | 0.741 |
+| Fine-tuned YOLO11n (classes merged) | find people | 0.904 | 0.980 | 0.991 | 0.766 |
+| Fine-tuned YOLO11n | find people + class | 0.940 | 0.928 | 0.977 | 0.767 |
+
+Per class, fine-tuned: cyclist AP50 1.000 (5 boxes), runner 0.980 (75 boxes), walker 0.951 (18 boxes).
 
 **Observations:**
-- The model detected the general `person` class rather than distinguishing runners, walkers, and cyclists.
-- On 10 randomly selected training images, it detected 14 objects in total.
-- The average detection confidence was **0.574**.
-- The detections included 13 persons and 1 car.
+- The pretrained model cannot be scored on our 3 classes, so both models are also compared on **finding people** (class-agnostic mAP). Fine-tuning mostly raises the **recall** (0.87 → 0.98): seen from above and far away, people do not look like COCO photos.
+- The class (runner vs walker vs cyclist), which no speed threshold could separate in Part 1, is learned from the posture: mAP50 0.977.
+- The cyclist class has only 5 test boxes, so its AP should be interpreted cautiously (one missed cyclist would cost 20 points).
+- A first run on CPU (Sriya) gave mAP50 0.992 / mAP50-95 0.794; the run in the notebook (Apple GPU) gives 0.977 / 0.767. Training on GPU is not bit-exact, and with 150 images this moves the test score by 1–3 points. The weights used everywhere else are `models/yolo11n_finetuned.pt` (shared by link).
+- The dataset is small and comes from one clip: the test frames share the camera, the afternoon and some runners doing laps with the training frames, so these scores are an upper bound.
 
-This baseline demonstrates the limitations of using a general pretrained object detector for our specific classification task.
+### 3C. Multimodal LLM baseline: Gemini 3.1 Flash-Lite (`notebooks/04_llm_baseline.ipynb`)
 
-### 3B. Custom YOLO Fine-Tuning
+The whole main clip is sent to Gemini in 23 windows of 30 s, 60 frames each (2 frames per second), with the counting line and the video time drawn on every frame. The model lists every crossing (time, direction, class) in JSON, scored against the hand count like every other method.
 
-YOLO11n was fine-tuned on our custom dataset using the following configuration:
-
-| Parameter | Value |
+| | Value |
 |---|---|
-| Model | YOLO11n |
-| Epochs | 50 |
-| Image size | 640 × 640 |
-| Batch size | 16 |
-| Classes | Cyclist, Runner, Walker |
-
-The trained model was evaluated on the held-out test set of 50 images containing 98 labeled instances.
-
-**Test Results:**
-
-| Metric | Score |
-|---|---:|
-| Precision | 0.959 |
-| Recall | 0.933 |
-| mAP@50 | 0.992 |
-| mAP@50–95 | 0.794 |
-
-**Per-Class mAP@50:**
-
-| Class | mAP@50 |
-|---|---:|
-| Cyclist | 1.000 |
-| Runner | 0.997 |
-| Walker | 0.978 |
+| Counted | 77 people (hand count: 71) |
+| Sum of absolute errors, class × direction | **74** |
+| Events: correct / wrong class / extra / missed | 20 / 4 / 53 / 47 |
+| Ignoring the direction | 47 / 6 / 24 / 18 |
+| Time | 349 s of API calls for 11 min of video |
+| Cost | US$ 0.37 at paid prices (1.46 M input tokens); free tier used |
 
 **Observations:**
-- Fine-tuning enabled the model to recognize our three custom classes.
-- The model achieved high precision and mAP@50 on the test set.
-- Performance was strong across all three classes.
-- The cyclist class had very few test examples (5 instances), so its score should be interpreted cautiously.
-- The dataset is relatively small, so further testing on a larger and more diverse dataset is needed.
+- The totals per class look close to the hand count (49 runners, like the hand count), but only 5 of the 23 windows have the right number of people: the errors cancel over 11 minutes.
+- Gemini recognizes the people and their class well on single frames (47 of 71 crossings found within 2 s if the direction is ignored), but answers `down` for 74 of its 77 crossings: it does not follow a person from frame to frame, so it cannot tell the direction, which is half of our question.
+- A first test by Sriya on 5 frames (0–9 s) already showed this pattern: the right number of people per frame, with class errors.
 
-### 3C. Multimodal LLM Baseline — Gemini
+**Limitations:** one model, one prompt, 2 frames per second. A larger model or a different prompt could do better on the direction. The results come from one clip, one afternoon, one camera position.
 
-Gemini 3.1 Flash Lite was evaluated using five selected frames from the same video sequence.
+## Part 4 — Tracking and final measure (`notebooks/05_tracking_and_count.ipynb`)
 
-#### Experiment 1: Unique-Person Counting
+The pipeline is defined once in `src/pipeline.py` (used unchanged for the hard clip):
 
-Gemini was asked to identify and count unique people across the five frames, avoiding double-counting individuals appearing in multiple frames.
+1. **Detection:** YOLO11n on every frame (`conf = 0.05`, `imgsz = 640`), boxes outside the ROI dropped. The fine-tuned detector uses **class-agnostic NMS**: with the default per-class NMS, one person could keep a `runner` and a `walker` box, which gave 6 double counts.
+2. **Tracking:** ByteTrack on the saved boxes.
+3. **Counting:** one event per track whose center crosses the line (`LINE_Y = 250` on the 360 × 640 frame), with its direction; class = majority class along the track (fine-tuned), or bicycle-under-person then speed (pretrained).
 
-| Class | Count |
-|---|---:|
-| Cyclists | 0 |
-| Runners | 2 |
-| Walkers | 0 |
-| **Total unique people** | **2** |
+**Tracker settings**, chosen on the train and val minutes (0–486 s) by changing one setting at a time:
 
-Response time: **3.40 seconds**
+| Setting | Default | Chosen | Why |
+|---|---|---|---|
+| `match_thresh` | 0.8 | **0.9** | A match needs IoU > 0.1 between the predicted and the new box. Cyclists move 10–20 px per frame for a 50 px box: at 0.5 the tracks break at every frame (613 tracks) |
+| `new_track_thresh` | 0.25 | **0.5** | Weak wrong boxes no longer start short tracks (16 tracks under 1 s become 1), with no effect on the count |
+| `track_buffer` | 30 | 30 | 1 s; no effect between 15 and 120 frames: people are hidden for less than half a second here |
+| `track_high_thresh`, `track_low_thresh` | 0.25, 0.1 | same | No effect on the count |
 
-#### Experiment 2: Per-Frame Counting
+The count barely depends on the tracker (45 of 48 people right in the tuning minutes for almost every value): what made the difference is the detector. On the **test minutes only** (23 people), the fine-tuned pipeline counts 22 with the right class and direction and nothing extra.
 
-Gemini was asked to count each class independently in every frame.
+**Tracking metrics (IDF1, MOTA)** on 40 s annotated in CVAT (520–560 s): *pending, see `annotations/TRACKING_GUIDELINES.md`.*
 
-| Frame | Ground Truth Total | Gemini Total | Exact Class Counts? |
-|---|---:|---:|---|
-| 0000 | 1 | 1 | Yes |
-| 0001 | 1 | 1 | Yes |
-| 0002 | 2 | 2 | No |
-| 0003 | 2 | 2 | No |
-| 0009 | 1 | 1 | Yes |
-
-- Total person counts matched ground truth for all 5 frames.
-- Exact class counts were correct in 3 out of 5 frames.
-- In frames 0002 and 0003, Gemini misclassified one runner as a walker.
-- Response time: **160.75 seconds**.
-
-#### Overall Observations
-
-- The fine-tuned YOLO model achieved strong results on the held-out test set for the custom classification task.
-- The pretrained YOLO model was limited to generic object categories.
-- Gemini correctly estimated total people in the five selected frames but made class-level errors.
-- Gemini's unique-person counting result was consistent with the frame-level ground-truth counts, but identity tracking was not independently verified.
-- The Gemini experiment was limited to five frames from a single sequence and should not be treated as a comprehensive evaluation.
-
-**Limitations:** The dataset and selected LLM sample are small. Results may not generalize to other environments, lighting conditions, camera angles, or crowd densities.
